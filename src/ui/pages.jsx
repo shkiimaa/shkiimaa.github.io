@@ -60,17 +60,24 @@ const Row = ({ as: Tag = 'article', className, id, meta, breakable, children }) 
   </Tag>
 );
 
-// 개발 경력 합계: 회사 기간을 시작·종료 월을 포함해 더하고, '현재'·'재직 중'은 빌드 시점의 달까지 센다
-const devJobs = experiences.filter(job => ['daon', 'doit'].includes(job.id));
+// 개발 경력 합계: 회사 기간을 시작·종료 월을 포함해 세고, '현재'·'재직 중'은 빌드 시점의 달까지 센다
+const devJobs = experiences.filter(job => ['jlt', 'daon', 'doit'].includes(job.id));
 const monthIndex = ym => { const [y, m] = ym.split('.').map(Number); return y * 12 + m - 1; };
-const jobMonths = job => {
+const jobRange = job => {
   const now = new Date();
   const [start, end] = job.period.split('–').map(part => part.trim());
   const last = ['현재', '재직 중'].includes(end) ? now.getFullYear() * 12 + now.getMonth() : monthIndex(end);
-  return last - monthIndex(start) + 1;
+  return [monthIndex(start), last];
 };
+const jobMonths = job => { const [first, last] = jobRange(job); return last - first + 1; };
 const formatMonths = months => [months >= 12 && `${Math.floor(months / 12)}년`, months % 12 && `${months % 12}개월`].filter(Boolean).join(' ');
-const careerTotal = jobs => formatMonths(jobs.reduce((sum, job) => sum + jobMonths(job), 0));
+// 퇴사한 달에 다음 회사에 입사하면 그 달이 두 회사에 모두 들어가므로, 합계는 겹치는 달을 한 번만 센다
+const careerTotal = jobs => {
+  const months = new Set();
+  for (const job of jobs) { const [first, last] = jobRange(job); for (let m = first; m <= last; m++) months.add(m); }
+  return formatMonths(months.size);
+};
+const jobProjects = job => projects.filter(project => project.category === 'work' && project.companyId === job.id);
 
 // PDF 머리의 연락처: 아이콘, 주소, 보이는 글, 읽어 주는 이름 (포트폴리오는 보이는 글이 곧 링크 이름이다)
 const pdfContacts = [
@@ -150,13 +157,13 @@ function Resume() {
         {/* 회사 사이는 프로젝트 사이보다 넓게 띄워, 회사 묶음이 먼저 눈에 들어오게 한다 */}
         {devJobs.map((job, i) => (
           <section key={job.id} className={cx('experience-group', i > 0 ? 'pt-16 mobile:pt-13 print:pt-14' : 'pt-7 mobile:pt-6 print:pt-5')}>
-            <MarkedHead name={job.name} logo={job.logo} rule>
+            <MarkedHead name={job.name} logo={job.logo} rule={jobProjects(job).length > 0}>
               <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span><Bar /><span>{job.role}</span>
             </MarkedHead>
             <div className={underMark}>
             {/* 회사 안에서는 시작일이 아니라 content.mjs에 적은 순서(비중 순)로 둔다 */}
             {/* 프로젝트 사이는 본문 줄 간격의 두 배 넘게 띄운다 — 좁으면 앞 프로젝트의 기술 줄과 다음 프로젝트 이름이 붙어 보인다 */}
-            {projects.filter(project => project.category === 'work' && project.companyId === job.id).map((project, n) => (
+            {jobProjects(job).map((project, n) => (
               <article key={project.id} id={`resume-${project.id}`} className={cx('resume-project print:break-inside-avoid', n > 0 ? 'pt-11 mobile:pt-9 print:pt-10' : 'pt-6 print:pt-4')}>
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                   {/* 이름만 굵게, 서비스 종류는 보조 글씨로 — 굵은 글씨가 둘이면 어디가 제목인지 늦게 읽힌다 */}
@@ -315,11 +322,11 @@ function Career() {
       <ResumeSection id="experience" title="경력" note={careerTotal(devJobs)}>
         {devJobs.map((job, i) => (
           <section key={job.id} className={cx('experience-group', i > 0 ? 'pt-16 mobile:pt-13 print:mt-12 print:pt-0' : 'pt-7 mobile:pt-6 print:pt-5')}>
-            <MarkedHead name={job.name} logo={job.logo} rule>
+            <MarkedHead name={job.name} logo={job.logo} rule={jobProjects(job).length > 0}>
               <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span><Bar /><span>{job.role}</span>
             </MarkedHead>
             <div className={underMark}>
-              {projects.filter(project => project.category === 'work' && project.companyId === job.id).map((project, n) => <CareerEntry key={project.id} project={project} first={n === 0} />)}
+              {jobProjects(job).map((project, n) => <CareerEntry key={project.id} project={project} first={n === 0} />)}
             </div>
           </section>
         ))}

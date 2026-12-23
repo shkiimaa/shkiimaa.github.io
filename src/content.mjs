@@ -6,7 +6,9 @@ export const profile = {
 };
 
 export const experiences = [
-  { id: 'daon', name: '(주)다온소프트랩', role: 'Frontend Engineer', employment: '정규직', period: '2024.08 – 재직 중' },
+  // 제이엘티: 입사 직후라 프로젝트 없이 회사 줄만 둔다
+  { id: 'jlt', name: '(주)제이엘티', role: 'Full-Stack Engineer', employment: '정규직', period: '2026.12 – 재직 중' },
+  { id: 'daon', name: '(주)다온소프트랩', role: 'Frontend Engineer', employment: '정규직', period: '2024.08 – 2026.12' },
   { id: 'doit', name: '(주)두잇', role: 'Frontend Engineer', employment: '정규직', period: '2023.08 – 2024.07', logo: 'logos/doit.svg' },
   { id: 'founder', name: '개인 사업 (온라인 커머스)', role: '대표', period: '2019.09 – 2022.06', items: ['국내 작가와 협업한 굿즈 제작·판매 및 작품 판매 중개'] },
   { id: 'designer', name: '프리랜서', role: 'Designer', period: '2017.10 – 2019.08', items: ['상세페이지·BX/BI·편집 디자인'] }
@@ -20,13 +22,13 @@ export const skills = [
 
 export const projects = [
   {
-    id: 'bitria', name: 'Bitria', category: 'work', company: '(주)다온소프트랩', companyId: 'daon', period: '2025.11 – 현재',
+    id: 'bitria', name: 'Bitria', category: 'work', company: '(주)다온소프트랩', companyId: 'daon', period: '2025.11 – 2026.12',
     kind: '암호화폐 거래 플랫폼', // 역할은 짧게 쓴다 — 플랫폼·출시는 소개 문단, 주요 업무, 스토어 버튼에 있다
     role: '프론트엔드 전담 · 백엔드 API 개발',
     // 링크 이름에 주소(bitria.com)를 쓰면 macOS 미리보기가 글자를 주소로 감지해 클릭 영역을 넓게 덧씌운다
     // 옆의 App Store·Google Play와 글자 모양이 맞도록 영문으로 쓴다 (한글이 섞이면 한 칸만 내려앉아 보인다)
     links: [{ label: 'Website', icon: 'world', url: 'https://bitria.com' }, { label: 'App Store', icon: 'apple', url: 'https://apps.apple.com/kr/app/bitria/id6775212278' }, { label: 'Google Play', icon: 'googleplay', url: 'https://play.google.com/store/apps/details?id=com.bitria.app' }],
-    description: '외부 거래소 유동성을 연동해 현물·선물·마진 거래를 제공하는 암호화폐 거래 플랫폼입니다. 개발자 2명(프론트엔드·백엔드 각 1명) 팀에서 프론트엔드를 맡아 웹·iOS·Android·데스크톱 앱을 초기 구축부터 개발했습니다. 인증·주문·자산·시세·KYC 등 백엔드 API 서버를 설계·개발하고, K3s로 배포·운영하고 있습니다.',
+    description: '외부 거래소 유동성을 연동해 현물·선물·마진 거래를 제공하는 암호화폐 거래 플랫폼입니다. 개발자 2명(프론트엔드·백엔드 각 1명) 팀에서 프론트엔드를 맡아 웹·iOS·Android·데스크톱 앱을 초기 구축부터 개발했습니다. 인증·주문·자산·시세·KYC 등 백엔드 API 서버를 설계·개발하고, K3s로 배포·운영했습니다.',
     summary: [
       '하나의 Next.js 코드베이스로 웹·iOS·Android·데스크톱 앱 구축, App Store·Google Play 출시',
       'TradingView 차트, 실시간 시세·호가, 현물·선물·마진 주문 등 거래 화면 개발',
@@ -88,7 +90,7 @@ export const projects = [
     ],
   },
   {
-    id: 'gobit', name: 'Gobit', category: 'work', company: '(주)다온소프트랩', companyId: 'daon', period: '2024.10 – 2025.12 (이후 유지보수)', role: '프론트엔드 전담 · 백엔드 개발 주도', kind: '코인 정보·커뮤니티 플랫폼',
+    id: 'gobit', name: 'Gobit', category: 'work', company: '(주)다온소프트랩', companyId: 'daon', period: '2024.10 – 2025.12 (이후 2026.12까지 유지보수)', role: '프론트엔드 전담 · 백엔드 개발 주도', kind: '코인 정보·커뮤니티 플랫폼',
     links: [{ label: 'Website', icon: 'world', url: 'https://gobit.kr' }],
     description: '암호화폐 시세·차트·뉴스·커뮤니티와 모의투자 기능을 제공하는 코인 정보 플랫폼입니다. React로 직접 구축해 운영하다가, 검색 노출을 위해 Next.js로 재구축했습니다. 웹 클라이언트와 백엔드 API 서버, 채팅·스케줄러 서버를 개발했습니다.',
     summary: ['React로 구축 후 검색 노출을 위해 Next.js로 재구축(서버 렌더링·페이지별 메타데이터)', '4개 거래소 실시간 시세를 거래소별 단일 연결로 정리하고, 가상화 리스트로 화면에 보이는 코인만 구독', '회원 인증·모의투자·상품 구매·구독 등 백엔드 API와 실시간 채팅 서버, 코인 데이터 수집 스케줄러 서버 개발', '서버 5대에 흩어진 14개 서비스를 K3s로 통합하고, 소스가 유실된 .NET 시세 수집기를 Node.js로 재작성'],
@@ -111,14 +113,14 @@ export const projects = [
       'Binance·Bybit·OKX·Gate.io 시세를 연동하면서, 공통 WebSocket 훅이 호출될 때마다 새 연결을 열고 있었습니다. Binance 하나에만 시세 목록·차트·보조 차트용 연결이 4개 이상 열렸고, 거래소마다 구독 메시지와 캔들 형식도 달랐습니다.',
       '거래소마다 연결 하나를 가진 스토어를 두고, 구독 중인 스트림 목록으로 중복 구독을 막고 재연결 시 다시 구독하도록 했습니다. 거래소별 메시지는 공통 캔들 형식으로 변환해, TradingView 데이터 소스 하나가 선택된 거래소에 맞춰 과거·실시간 데이터를 가져오도록 정리했습니다.',
       '코인 목록을 가상화 리스트(@tanstack/react-virtual)로 구현해, 화면에 렌더링되는 행의 심볼만 구독하고, 스크롤에서 벗어난 심볼은 구독을 해제했습니다. Binance는 전체 시세 스트림 대신 화면에 보이는 심볼의 스트림만 받도록 바꿨습니다.'
-    ], result: '거래소마다 연결 하나로 시세 목록과 차트를 함께 처리하고, 목록은 화면에 보이는 코인만 구독합니다.' }, { id: 'platform-migration', title: '레거시 플랫폼 통합과 Kubernetes 이전', highlight: '서버 5대에 흩어진 14개 서비스를 K3s로 통합하고, 소스가 유실된 .NET 수집기를 Node.js로 재작성', period: '2026.07 – 2026.08 · 이전 후 유지보수', paragraphs: [
+    ], result: '거래소마다 연결 하나로 시세 목록과 차트를 함께 처리하고, 목록은 화면에 보이는 코인만 구독합니다.' }, { id: 'platform-migration', title: '레거시 플랫폼 통합과 Kubernetes 이전', highlight: '서버 5대에 흩어진 14개 서비스를 K3s로 통합하고, 소스가 유실된 .NET 수집기를 Node.js로 재작성', period: '2026.07 – 2026.08', paragraphs: [
       'Gobit, 그리고 다른 개발자가 만든 별도 모의투자 시스템·코인 매매 시그널 서비스가 Windows·Linux 서버 5대에 흩어져 있었습니다. 레거시 서비스의 소스 코드가 유실돼, 핵심 시세 수집기는 .NET 바이너리만 남아 있었습니다. 유지보수와 배포를 이어갈 수 있도록 서비스를 모노레포로 통합하고 Kubernetes 환경으로 이전했습니다.'
     ], items: [
       '기존 바이너리의 동작과 데이터 형식을 분석해 수집기를 Node.js로 재작성했습니다. 실시간 시세·캔들·과거 데이터 수집 모드를 구현하고, 연결 분산 처리와 요청 속도 제한으로 WebSocket 연결 끊김에 대응했습니다.',
       '중계 계층을 정리해 데이터 흐름을 수집기 → Redis → 서버로 단순화했습니다.',
       '서비스별 Dockerfile과 Kubernetes 매니페스트를 작성하고, Ingress 설정 및 DB 백업·캔들 보관 CronJob을 구성했습니다.',
       'GitHub Actions 빌드·배포를 자동화하고, 설정값을 Kubernetes Secret에서 불러오도록 변경했습니다.'
-    ], result: '서버 5대에 흩어져 있던 14개 서비스를 하나의 Kubernetes 환경에서 배포·운영합니다. 소스 없이 바이너리만 남아 있던 수집기도 코드로 관리할 수 있게 됐습니다.' }]
+    ], result: '서버 5대에 흩어져 있던 14개 서비스를 하나의 Kubernetes 환경에서 배포·운영하도록 이전했습니다. 소스 없이 바이너리만 남아 있던 수집기도 코드로 관리할 수 있게 됐습니다.' }]
   },
   {
     id: 'doit-uikit', name: 'Doit UI Kit', category: 'work', company: '(주)두잇', companyId: 'doit', period: '2024.02 – 2024.07', role: '프론트엔드 전담', kind: '사내 공통 UI 라이브러리',

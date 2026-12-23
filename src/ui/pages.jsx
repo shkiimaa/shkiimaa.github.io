@@ -128,7 +128,7 @@ const ProfileHead = ({ intro = true }) => {
       <div className="mb-5 mobile:mb-4 print:mb-8">
         {/* 화면: 연락처는 이름 줄 오른쪽에 둔다 (모바일은 이름 아래로 줄바꿈) */}
         <div className="flex flex-wrap items-baseline gap-x-5.5 gap-y-2 mobile:gap-x-4">
-          <PageTitle>김수환</PageTitle><span className={cx(text.lead, 'font-semibold text-secondary')}>Frontend Engineer</span>
+          <PageTitle>김수환</PageTitle><span className={cx(text.lead, 'font-semibold text-secondary')}>Full-Stack Engineer</span>
           <div className={cx(text.meta, 'ml-auto flex flex-wrap gap-x-5.5 gap-y-1.5 text-secondary mobile:ml-0 mobile:basis-full print:hidden')}>
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href="tel:+821099313175">{profile.phone}</a>
@@ -139,7 +139,7 @@ const ProfileHead = ({ intro = true }) => {
       </div>
       {intro && (
         <>
-          <p className="mb-4 text-2xl leading-snug font-semibold tracking-tight mobile:text-xl print:mb-3 print:text-lg">하나의 코드베이스로 웹·iOS·Android·데스크톱 앱을 출시한<br className="mobile:hidden print:hidden" /> 프론트엔드 개발자입니다.</p>
+          <p className="mb-4 text-2xl leading-snug font-semibold tracking-tight mobile:text-xl print:mb-3 print:text-lg">하나의 코드베이스로 웹·iOS·Android·데스크톱 앱을 출시한<br className="mobile:hidden print:hidden" /> 풀스택 개발자입니다.</p>
           <Paragraphs items={introDetails} muted={false} />
         </>
       )}
@@ -158,7 +158,7 @@ function Resume() {
         {devJobs.map((job, i) => (
           <section key={job.id} className={cx('experience-group', i > 0 ? 'pt-16 mobile:pt-13 print:pt-14' : 'pt-7 mobile:pt-6 print:pt-5')}>
             <MarkedHead name={job.name} logo={job.logo} rule={jobProjects(job).length > 0}>
-              <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span><Bar /><span>{job.role}</span>
+              <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span>{job.title && <><Bar /><span>{job.title}</span></>}<Bar /><span>{job.role}</span>
             </MarkedHead>
             <div className={underMark}>
             {/* 회사 안에서는 시작일이 아니라 content.mjs에 적은 순서(비중 순)로 둔다 */}
@@ -323,7 +323,7 @@ function Career() {
         {devJobs.map((job, i) => (
           <section key={job.id} className={cx('experience-group', i > 0 ? 'pt-16 mobile:pt-13 print:mt-12 print:pt-0' : 'pt-7 mobile:pt-6 print:pt-5')}>
             <MarkedHead name={job.name} logo={job.logo} rule={jobProjects(job).length > 0}>
-              <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span><Bar /><span>{job.role}</span>
+              <span className="whitespace-nowrap">{job.period} ({formatMonths(jobMonths(job))})</span><Bar /><span>{job.employment}</span>{job.title && <><Bar /><span>{job.title}</span></>}<Bar /><span>{job.role}</span>
             </MarkedHead>
             <div className={underMark}>
               {jobProjects(job).map((project, n) => <CareerEntry key={project.id} project={project} first={n === 0} />)}

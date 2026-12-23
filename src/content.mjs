@@ -1,13 +1,13 @@
 export const profile = {
-  name: '김수환', englishName: 'Suhwan Kim', role: 'Frontend Engineer',
+  name: '김수환', englishName: 'Suhwan Kim', role: 'Full-Stack Engineer',
   email: 'shkiimaa@gmail.com', phone: '010-9931-3175', github: 'https://github.com/shkiimaa', site: 'https://shkiimaa.github.io',
-  introduction: '하나의 코드베이스로 웹·iOS·Android·데스크톱 앱을 출시한 프론트엔드 개발자입니다.\n\n암호화폐 거래 플랫폼 Bitria의 프론트엔드를 초기 구축부터 전담해 모바일 앱을 App Store와 Google Play에 출시했습니다. 성능 문제는 계측으로 원인부터 찾아, 거래 화면의 컴포넌트 렌더 횟수를 70.5%, 모바일 홈 TBT를 30% 줄였습니다. 이 밖에 코인 정보 플랫폼, AI 모델 학습 플랫폼, 사내 UI 라이브러리를 개발했습니다.',
+  introduction: '하나의 코드베이스로 웹·iOS·Android·데스크톱 앱을 출시한 풀스택 개발자입니다.\n\n암호화폐 거래 플랫폼 Bitria의 프론트엔드를 초기 구축부터 전담하고 백엔드 API 서버까지 개발해 모바일 앱을 App Store와 Google Play에 출시했습니다. 성능 문제는 계측으로 원인부터 찾아, 거래 화면의 컴포넌트 렌더 횟수를 70.5%, 모바일 홈 TBT를 30% 줄였습니다. 이 밖에 코인 정보 플랫폼, AI 모델 학습 플랫폼, 사내 UI 라이브러리를 개발했습니다.',
   education: { school: '청운대학교 인천캠퍼스', department: '멀티미디어과(공과계열)', period: '2022.03 – 2027.02', status: '졸업 예정' }
 };
 
 export const experiences = [
   // 제이엘티: 입사 직후라 프로젝트 없이 회사 줄만 둔다
-  { id: 'jlt', name: '(주)제이엘티', role: 'Full-Stack Engineer', employment: '정규직', period: '2026.12 – 재직 중' },
+  { id: 'jlt', name: '(주)제이엘티', role: 'Full-Stack Engineer', title: '선임연구원', employment: '정규직', period: '2026.12 – 재직 중', logo: 'logos/jlt.svg' },
   { id: 'daon', name: '(주)다온소프트랩', role: 'Frontend Engineer', employment: '정규직', period: '2024.08 – 2026.12' },
   { id: 'doit', name: '(주)두잇', role: 'Frontend Engineer', employment: '정규직', period: '2023.08 – 2024.07', logo: 'logos/doit.svg' },
   { id: 'founder', name: '개인 사업 (온라인 커머스)', role: '대표', period: '2019.09 – 2022.06', items: ['국내 작가와 협업한 굿즈 제작·판매 및 작품 판매 중개'] },
